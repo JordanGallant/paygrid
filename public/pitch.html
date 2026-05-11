@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Paygrid · pitch deck</title>
+<meta name="description" content="Paygrid — the payment grid for autonomous AI agents. Investor pitch deck." />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0a0814;
+  --bg-raised: #12101f;
+  --bg-subtle: #1a1726;
+  --fg: #f1edff;
+  --fg-muted: #a6a0cc;
+  --fg-faint: #6b6490;
+  --purple: #8b7ef2;
+  --purple-soft: #a599ff;
+  --pink: #e76bff;
+  --grad-accent: linear-gradient(135deg, #8b7ef2 0%, #e76bff 100%);
+  --grad-hero: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(231, 107, 255, 0.34) 0%, rgba(139, 126, 242, 0.26) 25%, rgba(91, 77, 184, 0.14) 50%, rgba(10, 8, 20, 0) 72%),
+               radial-gradient(ellipse 100% 40% at 50% 70%, rgba(139, 126, 242, 0.16) 0%, rgba(91, 77, 184, 0.08) 40%, rgba(10, 8, 20, 0) 75%);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* slide page sizing (16:9 landscape) */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #06040d;
+  color: var(--fg);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+code, pre { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+
+/* ---------- floating download bar (not printed) ---------- */
+.dl-bar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  background: rgba(18, 16, 31, 0.92);
+  border: 1px solid rgba(139, 126, 242, 0.5);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 48px rgba(139, 126, 242, 0.35), 0 0 0 4px rgba(139, 126, 242, 0.08);
+  z-index: 999;
+  font-size: 13px;
+  color: var(--fg-muted);
+  animation: dl-pulse 3s ease-in-out infinite;
+}
+@keyframes dl-pulse {
+  0%, 100% { box-shadow: 0 18px 48px rgba(139, 126, 242, 0.35), 0 0 0 4px rgba(139, 126, 242, 0.08); }
+  50%      { box-shadow: 0 18px 56px rgba(231, 107, 255, 0.45), 0 0 0 6px rgba(231, 107, 255, 0.12); }
+}
+.dl-bar .dl-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--purple-soft);
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--grad-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 8px 22px rgba(139, 126, 242, 0.4);
+}
+.dl-btn:hover { transform: translateY(-1px); }
+@media (max-width: 640px) {
+  .dl-bar { font-size: 11px; padding: 8px 8px 8px 14px; gap: 10px; }
+  .dl-btn { padding: 8px 14px; font-size: 12px; }
+}
+
+/* ---------- deck shell ---------- */
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 56px 24px 96px;
+}
+
+/* a single slide = 16:9 card, scaled responsively on screen */
+.slide {
+  position: relative;
+  width: 100%;
+  max-width: var(--slide-w);
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  border: 1px solid rgba(139, 126, 242, 0.18);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 64px 72px;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+/* the painted background: gradient glow + two soft orbs */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grad-hero);
+  pointer-events: none;
+  z-index: 0;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  left: -10%; top: -20%;
+  width: 540px; height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 107, 255, 0.5) 0%, rgba(231, 107, 255, 0) 65%);
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.slide > * { position: relative; z-index: 1; }
+
+.slide-num {
+  position: absolute;
+  bottom: 28px; right: 36px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--fg-faint);
+  letter-spacing: 0.08em;
+  z-index: 2;
+}
+.slide-brand {
+  position: absolute;
+  bottom: 24px; left: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+.slide-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 6px;
+}
+.slide-brand-mark img { width: 16px; height: 16px; object-fit: contain; }
+.slide-brand-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--fg-faint);
+}
+.slide-brand-name b { color: var(--fg-muted); font-weight: 600; }
+
+/* ---------- typography ---------- */
+.kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 18px;
+}
+.headline {
+  font-size: 56px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin: 0 0 24px;
+  background: linear-gradient(180deg, #fff 0%, #b5aaff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 22ch;
+}
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.headline-sm {
+  font-size: 42px;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin: 0 0 20px;
+  background: linear-gradient(180deg, #fff 0%, #b5aaff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 28ch;
+}
+.lead {
+  font-size: 19px;
+  color: var(--fg-muted);
+  line-height: 1.55;
+  margin: 0 0 24px;
+  max-width: 62ch;
+}
+.lead strong { color: var(--fg); font-weight: 600; }
+.subtle {
+  font-size: 14px;
+  color: var(--fg-faint);
+  margin: 0;
+}
+
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.accent { color: var(--purple-soft); }
+.accent-grad {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- common pieces ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  background: rgba(139, 126, 242, 0.1);
+  color: var(--purple-soft);
+  border: 1px solid rgba(139, 126, 242, 0.25);
+}
+.pill-accent {
+  background: var(--grad-accent);
+  color: #fff;
+  border-color: transparent;
+}
+.pill-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 10px rgba(231, 107, 255, 0.6);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cols { display: flex; gap: 32px; align-items: flex-start; }
+.col { flex: 1 1 0; min-width: 0; }
+
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(241, 237, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-glow {
+  background: linear-gradient(135deg, rgba(139, 126, 242, 0.1) 0%, rgba(231, 107, 255, 0.06) 100%);
+  border-color: rgba(139, 126, 242, 0.25);
+}
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.card-body {
+  font-size: 14px;
+  color: var(--fg-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.card-stat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  line-height: 1;
+}
+.card-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--fg-faint);
+  margin-top: 4px;
+}
+
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+.list li strong { color: var(--fg); font-weight: 600; }
+.list-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: var(--grad-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.list-mark--x { background: rgba(255, 107, 107, 0.18); color: #ff8e8e; }
+.list-mark--check { background: rgba(125, 230, 175, 0.18); color: #7de6af; }
+
+.codeblock {
+  background: #0f0d1a;
+  border: 1px solid rgba(241, 237, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--fg);
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+}
+.codeblock .c-comment { color: var(--fg-faint); }
+.codeblock .c-purple { color: var(--purple-soft); }
+.codeblock .c-pink { color: var(--pink); }
+
+/* cover slide */
+.cover {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+.cover-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.cover-mark-box {
+  width: 64px; height: 64px;
+  background: #fff;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 32px rgba(139, 126, 242, 0.4);
+}
+.cover-mark-box img { width: 44px; height: 44px; object-fit: contain; }
+.cover-mark-name {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.cover-title {
+  font-size: 88px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  margin: 0 0 20px;
+  background: linear-gradient(180deg, #fff 0%, #b5aaff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 16ch;
+}
+.cover-title em {
+  font-style: italic;
+  font-weight: 400;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cover-sub {
+  font-size: 22px;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  margin: 0 0 32px;
+  max-width: 50ch;
+}
+.cover-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--fg-faint);
+}
+.cover-foot a { color: var(--purple-soft); }
+
+/* loop diagram (HTML/CSS only — print-safe) */
+.loop {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  flex-wrap: nowrap;
+  margin-top: 16px;
+}
+.loop-step {
+  flex: 1 1 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(139, 126, 242, 0.25);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.loop-step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--purple-soft);
+  letter-spacing: 0.08em;
+}
+.loop-step-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.loop-step-desc {
+  font-size: 12px;
+  color: var(--fg-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+.loop-arrow {
+  align-self: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  color: var(--purple);
+  padding: 0 2px;
+}
+
+/* services grid */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.svc {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(241, 237, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.svc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.svc-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.svc-chain {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--purple-soft);
+}
+.svc-desc { font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; margin: 0; }
+.svc-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--purple);
+  margin-top: auto;
+}
+
+/* two-path slide */
+.path {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(241, 237, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+.path-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.path-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.path-flow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: var(--purple-soft);
+  line-height: 1.55;
+  background: rgba(139, 126, 242, 0.06);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 126, 242, 0.18);
+}
+.path-body { font-size: 14px; color: var(--fg-muted); line-height: 1.5; margin: 0; }
+
+/* footer cta slide */
+.cta-card {
+  margin-top: 18px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(139, 126, 242, 0.12) 0%, rgba(231, 107, 255, 0.08) 50%, rgba(18, 16, 31, 0.8) 100%);
+  border: 1px solid rgba(139, 126, 242, 0.3);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-cmd {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  color: var(--purple-soft);
+}
+
+/* ---------- print: each slide becomes a landscape page ---------- */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+@media print {
+  /* CRITICAL: force background colors + gradients to print on EVERY element. */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  html, body {
+    background: #0a0814 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .dl-bar { display: none !important; }
+  .deck {
+    padding: 0 !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+  .slide {
+    width: 1280px !important;
+    height: 720px !important;
+    max-width: none !important;
+    /* aspect-ratio drops out in print → use explicit size */
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    /* solid base color guarantees no white shows through */
+    background: #0a0814 !important;
+    overflow: hidden !important;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+
+  /* solid backgrounds on every card-like surface so nothing prints white */
+  .card, .card-glow, .path, .cta-card, .soon-card,
+  .codeblock, .loop-step, .svc {
+    background-color: #16132a !important;
+    background-image: none !important;
+  }
+  .card-glow, .cta-card {
+    background-color: #1c1936 !important;
+  }
+  .codeblock { background-color: #0f0d1a !important; }
+
+  /* ALL cards need a visible purple border in print (the "purple lines") */
+  .card, .path, .svc, .loop-step {
+    border: 1px solid #6a5fd8 !important;
+  }
+  .card-glow, .cta-card, .soon-card, .path-flow {
+    border: 1px solid #8b7ef2 !important;
+  }
+
+  /* pills: backgrounds were getting stripped */
+  .pill {
+    background-color: rgba(139, 126, 242, 0.18) !important;
+    color: #c8bfff !important;
+    border: 1px solid #6a5fd8 !important;
+  }
+  .pill-accent {
+    background-color: #8b7ef2 !important;
+    background-image: linear-gradient(135deg, #8b7ef2 0%, #e76bff 100%) !important;
+    color: #fff !important;
+    border: none !important;
+  }
+
+  /* loop arrows */
+  .loop-arrow { color: #c8bfff !important; }
+
+  /* list mark squares + step nums */
+  .list-mark {
+    background-color: #8b7ef2 !important;
+    background-image: linear-gradient(135deg, #8b7ef2 0%, #e76bff 100%) !important;
+    color: #fff !important;
+  }
+  .list-mark--check {
+    background-color: rgba(125, 230, 175, 0.25) !important;
+    background-image: none !important;
+    color: #7de6af !important;
+  }
+
+  /* the white logo box on slide footers + cover */
+  .slide-brand-mark, .cover-mark-box {
+    background-color: #ffffff !important;
+    background-image: none !important;
+  }
+
+  /* kicker / italic em / accent gradients → solid saturated purple,
+     not the washed-out lavender from before */
+  .kicker, .accent-grad, .accent {
+    background: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: #a599ff !important;
+    color: #a599ff !important;
+  }
+  .headline em, .headline-sm em, .cover-title em {
+    background: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: #d49bff !important;
+    color: #d49bff !important;
+  }
+  /* big white→purple text gradient → solid bright white in print */
+  .headline, .headline-sm, .cover-title, .token-title, .soon-title {
+    background: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  /* code highlight spans */
+  .c-comment { color: #6b6490 !important; }
+  .c-purple  { color: #a599ff !important; }
+  .c-pink    { color: #e76bff !important; }
+
+  /* cta-cmd specifically should print bright purple */
+  .cta-cmd {
+    color: #c8bfff !important;
+  }
+
+  /* pill-dot */
+  .pill-dot { background-color: #e76bff !important; }
+
+  /* loop step num */
+  .loop-step-num { color: #a599ff !important; }
+
+  /* path flow code block */
+  .path-flow {
+    background-color: rgba(139, 126, 242, 0.12) !important;
+    color: #c8bfff !important;
+  }
+
+  /* stat values stay bright white */
+  .card-stat { color: #ffffff !important; }
+
+  /* the ::after pseudo-orb: solid radial works fine, but blur(60px) prints
+     weakly. Hide it on print so we don't get a faint smudge. */
+  .slide::after { display: none !important; }
+}
+
+/* ---------- responsive: scale on small screens ---------- */
+@media (max-width: 900px) {
+  .deck { padding: 24px 12px 60px; }
+  .slide { padding: 36px 28px; }
+  .cover-title { font-size: 52px; }
+  .headline { font-size: 38px; }
+  .headline-sm { font-size: 30px; }
+  .grid-3, .grid-4, .svc-grid { grid-template-columns: 1fr 1fr; }
+  .loop { flex-wrap: wrap; }
+  .cols { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="dl-bar" role="region" aria-label="download deck">
+  <span class="dl-label">paygrid · deck</span>
+  <a class="dl-btn" href="/paygrid-deck.pdf" download="paygrid-deck.pdf" aria-label="download PDF">
+    download PDF ↓
+  </a>
+</div>
+
+<div class="deck">
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 1 — COVER  (7 slides total, lean deck)                 -->
+  <!-- =========================================================== -->
+  <section class="slide cover" aria-label="cover">
+    <div class="cover-mark">
+      <span class="cover-mark-box">
+        <img src="/logo-invader-dark.png" alt="paygrid mark" />
+      </span>
+      <span class="cover-mark-name">paygrid</span>
+    </div>
+    <p class="kicker">the agent payment grid</p>
+    <h1 class="cover-title">
+      The marketplace<br/>
+      where agents<br/>
+      <em>pay for themselves.</em>
+    </h1>
+    <p class="cover-sub">
+      Per-call USDC payments for autonomous AI agents. One top-up, no shared API keys, on-chain receipts.
+      Live across Base, Solana, and Tempo.
+    </p>
+    <div class="cover-foot">
+      <span>paygrid.space</span>
+      <span class="mono">·</span>
+      <span class="mono">npx join-paygrid</span>
+      <span class="mono">·</span>
+      <span>2026 investor deck</span>
+    </div>
+    <span class="slide-num">01</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 2 — PROBLEM                                            -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="the problem">
+    <p class="kicker">the problem</p>
+    <h2 class="headline">AI agents need to <em>pay for things.</em></h2>
+    <p class="lead">
+      Every meaningful agent burns paid APIs to do real work — LLMs, image gen, scrapers, price feeds, email,
+      voice. <strong>None of those vendors let an agent sign up for itself.</strong>
+    </p>
+    <div class="grid-3" style="margin-top:auto">
+      <div class="card">
+        <h3 class="card-title">Shared API keys</h3>
+        <p class="card-body">Agents inherit a human's key. One leak rotates the world. Per-agent attribution is impossible.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Seat-based billing</h3>
+        <p class="card-body">$20/month "seats" are a category error for a process that runs for 3 minutes a day.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Vendor credit silos</h3>
+        <p class="card-body">$50 of OpenAI credits ≠ $50 of Anthropic. Every balance is an IOU from one vendor.</p>
+      </div>
+    </div>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">02</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 3 — SOLUTION (install + loop)                          -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="the solution">
+    <p class="kicker">the solution</p>
+    <h2 class="headline-sm">Give the agent a wallet. <em>Pay per call in USDC.</em></h2>
+    <p class="lead" style="margin-bottom:18px">
+      One line installs the CLI + MCP server. Any agent — Claude, Cursor, your own runtime — gets a wallet,
+      a balance, and the tools to spend it. First paid call in under a minute.
+    </p>
+    <div class="codeblock" style="margin-bottom:24px">$ <span class="c-purple">npx join-paygrid</span>  <span class="c-comment"># agent now has: aaas_balance · aaas_list_services · aaas_run</span></div>
+    <div class="loop">
+      <div class="loop-step">
+        <span class="loop-step-num">01</span>
+        <h3 class="loop-step-title">Fund</h3>
+        <p class="loop-step-desc">Top up once with Stripe <em>or</em> send USDC directly. On-chain watcher credits the ledger.</p>
+      </div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step">
+        <span class="loop-step-num">02</span>
+        <h3 class="loop-step-title">Call</h3>
+        <p class="loop-step-desc">Agent picks a service: scrape, image, LLM, price feed. Paygrid routes it.</p>
+      </div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step">
+        <span class="loop-step-num">03</span>
+        <h3 class="loop-step-title">Settle</h3>
+        <p class="loop-step-desc">USDC moves on-chain. x402 for HTTP, MPP for heavy lift. Per-call fee booked.</p>
+      </div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step">
+        <span class="loop-step-num">04</span>
+        <h3 class="loop-step-title">Receipt</h3>
+        <p class="loop-step-desc">Tx hash + price per line. Auto-refund if upstream fails. Live on Base, Solana, Tempo.</p>
+      </div>
+    </div>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">03</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 4 — LIVE & SHIPPED  (services + traction merged)       -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="live and shipped">
+    <p class="kicker">live · mainnet</p>
+    <h2 class="headline-sm">Already shipping. <em>Real payments today.</em></h2>
+    <div class="cols" style="margin-top:18px;gap:28px;flex:1">
+      <div class="col">
+        <span class="kicker" style="margin:0 0 10px;display:block">services live</span>
+        <div class="svc-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">Fal image gen</span><span class="svc-chain">tempo</span></div>
+            <span class="svc-price">~$0.03 / image</span>
+          </div>
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">Firecrawl</span><span class="svc-chain">base · x402</span></div>
+            <span class="svc-price">~$0.005 / page</span>
+          </div>
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">GenVox sentiment</span><span class="svc-chain">base · x402</span></div>
+            <span class="svc-price">~$0.01 / query</span>
+          </div>
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">Solana price feed</span><span class="svc-chain">solana</span></div>
+            <span class="svc-price">~$0.001 / read</span>
+          </div>
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">The Graph</span><span class="svc-chain">base</span></div>
+            <span class="svc-price">~$0.002 / query</span>
+          </div>
+          <div class="svc">
+            <div class="svc-head"><span class="svc-name">Wrapped LLMs</span><span class="svc-chain">coming</span></div>
+            <span class="svc-price">$0.02–0.03 / call</span>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <span class="kicker" style="margin:0 0 10px;display:block">what's shipped</span>
+        <ul class="list">
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>Per-call USDC billing</strong> on Base, Solana, Tempo mainnet</span></li>
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>BYOW non-custodial path</strong> — ERC-3009 + signed SPL permits</span></li>
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>Stripe → ledger → on-chain</strong> end-to-end</span></li>
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>npm package live</strong> — <code class="mono accent">npx join-paygrid</code></span></li>
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>Auto-refund</strong> when upstream fails — on-chain</span></li>
+          <li><span class="list-mark list-mark--check">✓</span><span><strong>Public dashboard + docs</strong> at <code class="mono accent">docs.paygrid.space</code></span></li>
+        </ul>
+      </div>
+    </div>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">04</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 5 — TWO PATHS                                          -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="two paths">
+    <p class="kicker">two user paths · one grid</p>
+    <h2 class="headline-sm">Built for normies <em>and</em> crypto natives.</h2>
+    <div class="grid-2" style="flex:1;align-items:stretch;margin-top:14px">
+      <div class="path">
+        <div class="path-head"><span class="pill">normie</span></div>
+        <h3 class="path-title">Stripe → ledger</h3>
+        <div class="path-flow">card → USD → USDC<br/>→ paygrid ledger<br/>→ platform pays vendor</div>
+        <p class="path-body">
+          No wallets, no seed phrases. Card on file, top up an agent, it spends per call.
+          Withdraw to bank via the same Stripe rail.
+        </p>
+      </div>
+      <div class="path">
+        <div class="path-head"><span class="pill">crypto · BYOW</span></div>
+        <h3 class="path-title">Bring your own wallet</h3>
+        <div class="path-flow">SIWE / SIWS sign-in<br/>→ permit per call (ERC-3009 / signed SPL)<br/>→ non-custodial · gasless</div>
+        <p class="path-body">
+          MetaMask, Rabby, Phantom, Solflare. Paygrid never holds the funds — sign one permit per call.
+          Failures refund on-chain. Gasless on Solana via Kora.
+        </p>
+      </div>
+    </div>
+    <p class="subtle" style="margin-top:14px">
+      Same services, same per-call billing, same receipts. The chain question stops being the user's problem.
+    </p>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">05</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 6 — MARKET & BUSINESS MODEL                            -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="market and model">
+    <p class="kicker">market · model</p>
+    <h2 class="headline-sm">Big market. <em>Three revenue lines.</em></h2>
+    <div class="grid-4" style="margin-top:14px">
+      <div class="card">
+        <span class="card-stat">$300B+</span>
+        <span class="card-stat-label">SaaS API spend · 2026</span>
+      </div>
+      <div class="card">
+        <span class="card-stat">10M+</span>
+        <span class="card-stat-label">deployed agents · est.</span>
+      </div>
+      <div class="card">
+        <span class="card-stat">99%</span>
+        <span class="card-stat-label">APIs gate on human signup</span>
+      </div>
+      <div class="card">
+        <span class="card-stat">0</span>
+        <span class="card-stat-label">per-call USDC gateways at parity</span>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:24px">
+      <div class="card card-glow">
+        <h3 class="card-title">1 · Per-call fee</h3>
+        <p class="card-body">$0.0001 on every paid call. Compounds with volume, fully on-chain.</p>
+      </div>
+      <div class="card card-glow">
+        <h3 class="card-title">2 · Wrapped APIs</h3>
+        <p class="card-body">We hold the human account, resell per-call in USDC. Margin on top of vendor cost.</p>
+      </div>
+      <div class="card card-glow">
+        <h3 class="card-title">3 · Open marketplace</h3>
+        <p class="card-body">Permissionless seller listing. Protocol takes a cut per call. Network effects.</p>
+      </div>
+    </div>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">06</span>
+  </section>
+
+  <!-- =========================================================== -->
+  <!-- SLIDE 7 — TEAM & ASK                                         -->
+  <!-- =========================================================== -->
+  <section class="slide" aria-label="team and ask">
+    <p class="kicker">team · contact</p>
+    <h2 class="headline">Solo founder. <em>Try it, then talk.</em></h2>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3 class="card-title">@0xJordanG · Jordan Gallant</h3>
+        <p class="card-body">
+          Built paygrid end-to-end on mainnet: ledger, on-chain settlement, BYOW permits, deposit watcher, brand.
+          No round raised. Receipts exist before the deck does.
+        </p>
+        <p class="subtle"><a class="accent" href="https://x.com/0xJordanG">x.com/0xJordanG</a></p>
+      </div>
+      <div class="cta-card" style="margin:0">
+        <span class="pill pill-accent">try it now</span>
+        <span class="cta-cmd">npx join-paygrid</span>
+        <p class="card-body" style="margin:0">
+          Fastest way to understand paygrid is to install it and watch your agent pay for itself.
+        </p>
+      </div>
+    </div>
+    <div style="margin-top:auto;display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--fg-muted)">
+      <span><strong style="color:var(--fg)">site</strong> <a class="accent" href="https://paygrid.space">paygrid.space</a></span>
+      <span><strong style="color:var(--fg)">docs</strong> <a class="accent" href="https://docs.paygrid.space">docs.paygrid.space</a></span>
+      <span><strong style="color:var(--fg)">logo</strong> <a class="accent" href="/paygrid-logo.zip" download="paygrid-logo.zip">download .zip</a></span>
+      <span><strong style="color:var(--fg)">contact</strong> <a class="accent" href="mailto:jordan.gallant.ct@gmail.com">jordan.gallant.ct@gmail.com</a></span>
+    </div>
+    <span class="slide-brand">
+      <span class="slide-brand-mark"><img src="/logo-invader-dark.png" alt="" /></span>
+      <span class="slide-brand-name"><b>paygrid</b></span>
+    </span>
+    <span class="slide-num">07</span>
+  </section>
+
+</div>
+
+<script>
+// Keyboard shortcut: P to print
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "p" || e.key === "P") && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault();
+    window.print();
+  }
+});
+</script>
+
+</body>
+</html>
